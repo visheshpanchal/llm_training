@@ -42,7 +42,21 @@ class Engine:
         raw = download_dataset(self.config)
         records = self.format(raw)
         cleaned = clean_rows(records, self.config.max_chars)
-        train, val = train_val_split(cleaned, self.config.val_size, self.config.seed)
+        if not self.config.val_config and not self.config.val_size:
+            raise Exception("Config incomplete.")
+
+        if self.config.val_size and not self.config.val_config:
+            train, val = train_val_split(cleaned, self.config.val_size, self.config.seed)
+        else:
+            train = cleaned
+            val_config = self.config.model_copy()
+            val_config.split = val_config.val_config.val_split
+            val_config.rows = val_config.val_config.rows
+            data = download_dataset(val_config)
+            data = self.format(data)
+            val = clean_rows(data, val_config.max_chars)
+
+
 
         task_dir = self.config.output_dir / self.config.task
         paths = {"train": task_dir / "train.jsonl", "val": task_dir / "val.jsonl"}
