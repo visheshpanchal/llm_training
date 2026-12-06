@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Optional, List
 
 ROLE_MAP = {
     "human": "user",
@@ -42,3 +42,12 @@ def build_sft(row: dict) -> Optional[dict]:
                 ]
             }
     return None
+
+def convert_to_normal_input_list(dc: dict) -> List[dict]:
+    """
+    Return [{"content": "...", "role": "system|assistant|user"},...]
+    """
+    if isinstance(dc["messages"], list):
+        return dc["messages"]
+
+    return []

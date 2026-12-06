@@ -70,10 +70,11 @@ class Qwen3(nn.Module):
 
 
 class Qwen3CausalLM(nn.Module):
-    def __init__(self, cfg: Config, mc: dict):
+    def __init__(self, cfg: Config, mc: dict | None = None):
         super().__init__()
         self.cfg = cfg
         self.model = Qwen3(cfg)
+        self.mc = mc if mc is not None else {}
         self.lm_head = nn.Linear(cfg.hidden_size, cfg.vocab_size, bias=False)
         self.mc = mc
 

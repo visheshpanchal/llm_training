@@ -1,2 +1,6 @@
 datasets>=2.19
 pydantic>=2.6
+
+transformers
+safetensors
+torch
